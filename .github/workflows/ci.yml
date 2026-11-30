@@ -35,3 +35,6 @@ jobs:
 
       - name: Run pytest suite
         run: pytest
+
+      - name: Security audit dependencies
+        run: pip-audit --local
