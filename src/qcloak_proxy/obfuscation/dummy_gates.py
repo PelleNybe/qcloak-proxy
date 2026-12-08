@@ -32,9 +32,7 @@ class DummyGatesPass(TransformationPass):
                 f"single_qubit_density must be in [0.0, 1.0], got {single_qubit_density}"
             )
         if not 0.0 <= two_qubit_density <= 1.0:
-            raise ValueError(
-                f"two_qubit_density must be in [0.0, 1.0], got {two_qubit_density}"
-            )
+            raise ValueError(f"two_qubit_density must be in [0.0, 1.0], got {two_qubit_density}")
         self.single_qubit_density = single_qubit_density
         self.two_qubit_density = two_qubit_density
         self.insert_barriers = insert_barriers

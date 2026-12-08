@@ -71,9 +71,7 @@ class ObfuscationPipeline:
         self.profile = profile
         defaults = PROFILE_DEFAULTS[profile]
         self.single_qubit_density = (
-            defaults.single_qubit_density
-            if single_qubit_density is None
-            else single_qubit_density
+            defaults.single_qubit_density if single_qubit_density is None else single_qubit_density
         )
         self.two_qubit_density = (
             defaults.two_qubit_density if two_qubit_density is None else two_qubit_density

@@ -22,7 +22,7 @@ def test_qcloak_provider_and_backendv2_single_and_batch(tmp_path: Path) -> None:
         provider = QCloakProvider(
             proxy_url="http://testserver",
             privacy_profile=PrivacyProfile.MEDIUM,
-            client=test_client,  # type: ignore[arg-type]
+            client=test_client,
         )
         backends = provider.backends()
         assert any(b.name == "qcloak_aer" for b in backends)

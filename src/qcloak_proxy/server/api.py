@@ -275,9 +275,7 @@ def create_app(
         circuit = _parse_qasm(req.qasm3)
         backend = _get_backend(req.backend)
         profile = req.privacy_profile or cfg.privacy_profile
-        use_cutting = (
-            req.enable_cutting if req.enable_cutting is not None else cfg.enable_cutting
-        )
+        use_cutting = req.enable_cutting if req.enable_cutting is not None else cfg.enable_cutting
         max_sub_q = req.max_subcircuit_qubits or cfg.max_subcircuit_qubits
 
         job_id = f"qcloak-{uuid.uuid4().hex[:12]}"

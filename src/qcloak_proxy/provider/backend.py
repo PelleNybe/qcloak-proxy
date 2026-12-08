@@ -191,18 +191,14 @@ class QCloakBackend(BackendV2):
             max_subcircuit_qubits=3,
         )
 
-    def run(
-        self, run_input: QuantumCircuit | list[QuantumCircuit], **options: Any
-    ) -> QCloakJob:
+    def run(self, run_input: QuantumCircuit | list[QuantumCircuit], **options: Any) -> QCloakJob:
         """Obfuscate and execute circuit(s) through ``qcloak-proxy``."""
         circuits = [run_input] if isinstance(run_input, QuantumCircuit) else list(run_input)
         shots = int(options.get("shots", self.options.shots))
         profile = options.get("privacy_profile", self._privacy_profile)
         profile_str = profile.value if isinstance(profile, PrivacyProfile) else str(profile)
         enable_cutting = bool(options.get("enable_cutting", self.options.enable_cutting))
-        max_sub_q = int(
-            options.get("max_subcircuit_qubits", self.options.max_subcircuit_qubits)
-        )
+        max_sub_q = int(options.get("max_subcircuit_qubits", self.options.max_subcircuit_qubits))
 
         job_ids: list[str] = []
         circuit_names: list[str] = []

@@ -172,12 +172,12 @@ def evaluate_privacy_metrics(
     orig_compiled = transpile(original, ideal_sim, optimization_level=0)
     obf_compiled = transpile(obfuscated, ideal_sim, optimization_level=0)
 
-    orig_ideal_counts = ideal_sim.run(
-        orig_compiled, shots=shots, seed_simulator=seed
-    ).result().get_counts()
-    obf_ideal_raw = ideal_sim.run(
-        obf_compiled, shots=shots, seed_simulator=seed + 1
-    ).result().get_counts()
+    orig_ideal_counts = (
+        ideal_sim.run(orig_compiled, shots=shots, seed_simulator=seed).result().get_counts()
+    )
+    obf_ideal_raw = (
+        ideal_sim.run(obf_compiled, shots=shots, seed_simulator=seed + 1).result().get_counts()
+    )
     obf_ideal_decoded = ObfuscationPipeline.decode_counts(obf_ideal_raw, key_bundle)
 
     noise_model = build_realistic_noise_model(
@@ -187,9 +187,11 @@ def evaluate_privacy_metrics(
     )
     noisy_sim = AerSimulator(noise_model=noise_model)
     obf_noisy_compiled = transpile(obfuscated, noisy_sim, optimization_level=0)
-    obf_noisy_raw = noisy_sim.run(
-        obf_noisy_compiled, shots=shots, seed_simulator=seed + 2
-    ).result().get_counts()
+    obf_noisy_raw = (
+        noisy_sim.run(obf_noisy_compiled, shots=shots, seed_simulator=seed + 2)
+        .result()
+        .get_counts()
+    )
     obf_noisy_decoded = ObfuscationPipeline.decode_counts(obf_noisy_raw, key_bundle)
 
     return PrivacyMetricsReport(

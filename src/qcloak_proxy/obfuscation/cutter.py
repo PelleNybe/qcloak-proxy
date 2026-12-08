@@ -61,9 +61,7 @@ def _strip_measurements(circuit: QuantumCircuit) -> QuantumCircuit:
     return clean
 
 
-def _split_counts_by_creg(
-    counts: dict[str, int], circuit: QuantumCircuit
-) -> dict[str, BitArray]:
+def _split_counts_by_creg(counts: dict[str, int], circuit: QuantumCircuit) -> dict[str, BitArray]:
     """Split Qiskit space-separated or flat bitstring counts into per-register BitArrays."""
     cregs = list(circuit.cregs)
     if not cregs:
@@ -193,9 +191,7 @@ class CircuitCutter:
                     backend = backends[backend_idx % len(backends)]
                     backend_idx += 1
                     task = asyncio.create_task(
-                        self._execute_subexperiment(
-                            subcirc, backend, self.shots_per_subexperiment
-                        )
+                        self._execute_subexperiment(subcirc, backend, self.shots_per_subexperiment)
                     )
                     tasks.append((label, idx, task))
 

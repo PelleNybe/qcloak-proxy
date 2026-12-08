@@ -169,12 +169,12 @@ def test_random_circuit_multi_register_aer_fidelity() -> None:
     qc = QuantumCircuit(qr, cr1, cr2)
 
     for _ in range(15):
-        q = int(rng.integers(0, 5))
+        q_idx = int(rng.integers(0, 5))
         theta, phi, lam = rng.uniform(0, 2 * math.pi, size=3)
-        qc.u(float(theta), float(phi), float(lam), q)
+        qc.u(float(theta), float(phi), float(lam), q_idx)
         if rng.random() < 0.5:
-            q2 = (q + int(rng.integers(1, 5))) % 5
-            qc.cx(q, q2)
+            q2 = (q_idx + int(rng.integers(1, 5))) % 5
+            qc.cx(q_idx, q2)
 
     qc.measure([0, 1], cr1)
     qc.measure([2, 3, 4], cr2)

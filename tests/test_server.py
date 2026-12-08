@@ -22,7 +22,7 @@ def _bell_qasm3() -> str:
     qc.h(0)
     qc.cx(0, 1)
     qc.measure([0, 1], [0, 1])
-    return qasm3_dumps(qc)
+    return str(qasm3_dumps(qc))
 
 
 def test_sqlite_wal_persistence_across_restarts(tmp_path: Path) -> None:
@@ -92,8 +92,7 @@ def test_fastapi_proxy_end_to_end_lifecycle(tmp_path: Path) -> None:
         assert metrics.status_code == 200
         m_data = metrics.json()
         assert (
-            m_data["overhead"]["obfuscated_gate_count"]
-            >= m_data["overhead"]["original_gate_count"]
+            m_data["overhead"]["obfuscated_gate_count"] >= m_data["overhead"]["original_gate_count"]
         )
         assert m_data["ideal_fidelity"]["hellinger_fidelity"] > 0.99
         assert m_data["noisy_fidelity"] is not None
